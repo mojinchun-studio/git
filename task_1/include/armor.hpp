@@ -30,7 +30,7 @@ struct Lightbar
   std::vector<cv::Point2f> points;
   double angle, angle_error, length, ratio;
 
-  Lightbar(const cv::RotatedRect & rotated_rect, std::size_t id)
+  Lightbar(const cv::RotatedRect & rotated_rect, std::size_t id) : id(id), color(purple)
   {
     std::vector<cv::Point2f> corners(4);
     rotated_rect.points(&corners[0]);
@@ -50,7 +50,7 @@ struct Lightbar
     angle = std::atan2(top2bottom.y, top2bottom.x);
     angle_error = std::abs(angle - CV_PI / 2);
     length = cv::norm(top2bottom);
-    ratio = length / width;
+    ratio = width > 1e-3 ? length / width : 0;
   };
 };
 
@@ -68,7 +68,7 @@ struct Armor
   double rectangular_error;  // 灯条和中点连线所成夹角与π/2的差值
 
   cv::Mat pattern;
-  double confidence;
+  double confidence = 0;
   bool duplicated;
 
   double yaw_raw;  // rad
